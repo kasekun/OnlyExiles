@@ -40,8 +40,6 @@ Used by:
 - Act 2: The Vastiri Desert / Keth / Deshar (`act-2--the-vastiri-desert-keth|deshar`)
 - Act 2: The Vastiri Desert / Keth / The Spires of Deshar (`act-2--the-vastiri-desert-keth|the-spires-of-deshar`)
 - Act 2: The Vastiri Desert / Keth / The Dreadnought (`act-2--the-vastiri-desert-keth|the-dreadnought`)
-- Act 2: The Vastiri Desert / Keth / Dreadnought Vanguard (`act-2--the-vastiri-desert-keth|dreadnought-vanguard`)
-
 ## 5. Skip mobs if at lvl 7
 
 Skip mobs if at lvl 7

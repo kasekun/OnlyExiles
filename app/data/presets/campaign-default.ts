@@ -163,10 +163,6 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 					level: "26",
 					note: "- Great XP",
 				},
-				"dreadnought-vanguard": {
-					level: "27",
-					note: "- Great XP",
-				},
 			},
 		},
 		"act-3--the-jungles-machinarium": {

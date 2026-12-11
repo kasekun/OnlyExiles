@@ -810,11 +810,6 @@ export const DATA: Act[] = [
 				name: "The Dreadnought",
 				pickups: [],
 			},
-			{
-				id: "dreadnought-vanguard",
-				name: "Dreadnought Vanguard",
-				pickups: [],
-			},
 		],
 	},
 	{
