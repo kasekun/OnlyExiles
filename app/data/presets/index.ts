@@ -1,5 +1,6 @@
 import {
 	buildDefaultPlannerState,
+	LIMITS,
 	type PlannerState,
 	pickKey,
 } from "../../lib/plannerState";
@@ -215,9 +216,22 @@ export function validatePresets(presets: Preset[], data: Act[]): string[] {
 			}
 		}
 
-		for (const actId of Object.keys(preset.actNotes ?? {})) {
+		for (const [key, lines] of Object.entries(preset.notes ?? {})) {
+			if (lines.join("\n").length > LIMITS.zoneNote) {
+				errors.push(
+					`${label}: notes "${key}" exceeds ${LIMITS.zoneNote} chars`,
+				);
+			}
+		}
+
+		for (const [actId, lines] of Object.entries(preset.actNotes ?? {})) {
 			if (!actIds.has(actId)) {
 				errors.push(`${label}: actNotes unknown actId "${actId}"`);
+			}
+			if (lines.join("\n").length > LIMITS.actNote) {
+				errors.push(
+					`${label}: actNotes "${actId}" exceeds ${LIMITS.actNote} chars`,
+				);
 			}
 		}
 
