@@ -314,11 +314,6 @@ export const SPEEDRUN = buildPreset({
 						"chaos-orb",
 					],
 				},
-				"halls-of-the-dead": {
-					skipPickups: [
-						"random-items",
-					],
-				},
 				arastas: {
 					skipPickups: [
 						"3-regal-orbs",

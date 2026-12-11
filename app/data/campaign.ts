@@ -896,7 +896,7 @@ export const DATA: Act[] = [
 					{
 						id: "random-ring",
 						tags: ["league-currency", "equipment", "crafting"],
-						item: "Random Ring",
+						item: "Magic Ring",
 						type: "Drop",
 						source: "League event",
 					},
@@ -1492,13 +1492,6 @@ export const DATA: Act[] = [
 						type: "Drop",
 						source:
 							"Complete the 3 Ancestral Tattoo trials (Tawhoa, Tasalio, Ngamahu)",
-					},
-					{
-						id: "random-items",
-						tags: ["league-currency"],
-						item: "Random Items*",
-						type: "Drop",
-						source: "League event",
 					},
 				],
 			},
