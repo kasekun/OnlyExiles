@@ -8,6 +8,7 @@ import {
 	CAMPAIGN_DEFAULT,
 	FILTERS,
 	PRESETS,
+	SHADOW_DAGGERS,
 	validatePresets,
 } from "../app/data/presets/index";
 import {
@@ -290,6 +291,38 @@ describe("CAMPAIGN_DEFAULT", () => {
 	it("has no skipped pickups or zones by default", () => {
 		expect(CAMPAIGN_DEFAULT.skippedPickups ?? {}).toEqual({});
 		expect(CAMPAIGN_DEFAULT.skippedZones ?? {}).toEqual({});
+	});
+});
+
+describe("SHADOW_DAGGERS", () => {
+	const skipped = new Set(Object.keys(SHADOW_DAGGERS.skippedPickups ?? {}));
+
+	it("skips unused rewards", () => {
+		const key = pickKey(
+			"act-3--the-jungles-machinarium",
+			"the-black-chambers-past",
+			"vaal-orb",
+		);
+		expect(skipped.has(key)).toBe(true);
+	});
+
+	it("never skips points, permanents, choices, or interludes", () => {
+		for (const act of DATA) {
+			for (const area of act.areas) {
+				for (const pickup of area.pickups) {
+					const protectedPickup =
+						act.id === "interludes" ||
+						pickup.tags.some((t) =>
+							["passive-points", "ascendancy", "permanent"].includes(t),
+						) ||
+						/choice|choose/i.test(`${pickup.item} ${pickup.source}`);
+					if (protectedPickup) {
+						const key = pickKey(act.id, area.id, pickup.id);
+						expect(skipped.has(key)).toBe(false);
+					}
+				}
+			}
+		}
 	});
 });
 

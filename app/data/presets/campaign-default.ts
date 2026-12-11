@@ -8,32 +8,32 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 	actNotes: {},
 	acts: {
 		"act-1--island-of-ogham": {
-			note: [
-				"Save all Regals/Exalts/Alchs/runes until Act 2.",
-				"Check vendors after the Rust King, and again at lvl 10, for a magic weapon base with flat added damage or %IPD (lightning is ideal).",
-			],
+			note: "- Save all Regals/Exalts/Alchs/runes until Act 2",
 			zones: {
 				"the-riverbank": {
 					level: "1",
-					note: "XP is bad here, skip mobs",
+					note: "- XP is bad here, skip mobs",
 				},
 				clearfell: {
 					level: "1",
-					note: "XP is bad here, skip mobs",
+					note: "- XP is bad here, skip mobs",
 				},
 				"the-mud-burrow": {
 					level: "1",
-					note: "XP is bad here, skip mobs",
+					note: "- XP is bad here, skip mobs",
 				},
 				"the-grelwood": {
 					level: "2",
-					note: "XP is bad here, skip mobs",
+					note: "- XP is bad here, skip mobs",
 				},
 				"the-red-vale": {
 					level: "2",
 					note: [
-						"Great XP zone",
-						"Open every Refined Arms: together they guarantee a weapon of each martial type. Transmute/Augment the new base.",
+						"- Great XP zone",
+						"- Open every Refined Arms: together they guarantee a weapon of each martial type",
+						"- Transmute/Augment the new base",
+						"- After The Rust King -> town -> check vendors for a lvl 5 magic weapon base",
+						"- Want flat added damage or %IPD (lightning is ideal)",
 					],
 				},
 				"the-grim-tangle": {
@@ -42,27 +42,30 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				"cemetery-of-the-eternals": {
 					level: "5",
 					note: [
-						"Great XP",
-						"After finding the keys and opening the gates for Lachlann, immediately restart at checkpoint to skip his long story animation.",
+						"- Great XP",
+						"- After finding the keys and opening the gates for Lachlann, immediately restart at checkpoint",
+						"- This skips his long story animation",
+						"- After Lachlann, still no good magic weapon? -> town -> check vendors",
 					],
 				},
 				"tomb-of-the-consort": {
 					level: "6",
 					note: [
-						"Great XP",
-						"Weapon base trick: enter the Mausoleum first, then clear the Tomb. See Mausoleum.",
+						"- Great XP",
+						"- Weapon base trick: enter the Mausoleum first (this makes the Tomb lvl 9)",
+						"- After Ainia -> ctrl+click a new Mausoleum instance (see Mausoleum)",
 					],
 				},
 				"mausoleum-of-the-praetor": {
 					level: "7",
 					note: [
-						"Skip mobs if at lvl 7",
-						"Entering one side zone makes new instances of the other lvl 9. After Ainia (Tomb), ctrl+click a fresh Mausoleum so Draven can drop a lvl 11 weapon base (lvl 10 for daggers).",
+						"- Skip mobs if at lvl 7",
+						"- New instance (lvl 9) -> kill Draven -> chance at a lvl 11 weapon base (lvl 10 for daggers)",
 					],
 				},
 				"the-hunting-grounds": {
 					level: "7",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				freythorn: {
 					level: "8",
@@ -72,30 +75,33 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"ogham-village": {
 					level: "10",
-					note: "Trade the Blank Rune to Renly for a Lesser Storm Rune. You'll socket it in your lvl 16 weapon.",
+					note: [
+						"- Blank Rune -> town -> trade to Renly for a Lesser Storm Rune (socket it in your lvl 16 weapon)",
+						"- At lvl 10 -> town -> check vendors for a lvl 11 weapon base (lvl 10 for crossbows)",
+						"- Transmute/Augment white bases until high flat damage or %IPD",
+					],
 				},
 				"the-manor-ramparts": {
 					level: "11",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				"ogham-manor": {
 					level: "12",
 					note: [
-						"Hit lvl 14 before Count Geonor if you need to use a level 5 skill gem",
-						"TP out instead of waiting ~30s for Count Geonor loot (not great loot)",
+						"- Hit lvl 14 before Count Geonor if you need to use a level 5 skill gem",
+						"- TP out instead of waiting ~30s for Count Geonor loot (not great loot)",
 					],
 				},
 			},
 		},
 		"act-2--the-vastiri-desert-keth": {
-			note: [
-				"On arrival (and after each level-up) check vendors for a lvl 16 weapon base with high flat damage or %IPD.",
-				"At lvl 16 go all in: magic base with a top/second-best damage prefix, then Essence (Abrasion/Flames/Ice/Electricity) or Regal for a 2nd damage prefix, Exalt until 3 prefixes, socket Lesser Storm Rune + damage runes, Blacksmith's Whetstones.",
-				"Bad prefix with currency to spare? Restart on a fresh base. This weapon carries you to lvl 33.",
-			],
 			zones: {
 				"vastiri-outskirts": {
 					level: "13",
+					note: [
+						"- Check vendors for a lvl 16 weapon base with high flat damage or %IPD",
+						"- Nothing good? Check again after each level-up",
+					],
 				},
 				"mawdun-quarry": {
 					level: "14",
@@ -105,6 +111,14 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"traitor-s-passage": {
 					level: "16.5",
+					note: [
+						"- At lvl 16 go all in on your best base: magic with a top or second-best damage prefix",
+						"- Add a 2nd damage prefix: Essence (Abrasion/Flames/Ice/Electricity) or Regal",
+						"- Exalt until it has 3 prefixes",
+						"- Socket the Lesser Storm Rune + damage runes, then Blacksmith's Whetstones",
+						"- Bad prefix and spare currency? Restart on a fresh base",
+						"- This weapon carries you to lvl 33",
+					],
 				},
 				"the-halani-gates": {
 					level: "17.5",
@@ -126,7 +140,7 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"buried-shrines": {
 					level: "21.5",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				"valley-of-the-titans": {
 					level: "22.5",
@@ -136,33 +150,34 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				deshar: {
 					level: "24",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				"path-of-mourning": {
 					level: "25",
 				},
 				"the-spires-of-deshar": {
 					level: "25",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				"the-dreadnought": {
 					level: "26",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 				"dreadnought-vanguard": {
 					level: "27",
-					note: "Great XP",
+					note: "- Great XP",
 				},
 			},
 		},
 		"act-3--the-jungles-machinarium": {
-			note: [
-				"Check vendors for your lvl 33 weapon base and repeat the Act 2 process.",
-				"Use regular essences, not Lesser",
-			],
 			zones: {
 				"sandswept-marsh": {
 					level: "28.5",
+					note: [
+						"- Check vendors for a lvl 33 weapon base after each level-up",
+						"- Repeat the lvl 16 crafting process on it",
+						"- Use regular essences, not Lesser",
+					],
 				},
 				"jungle-ruins": {
 					level: "28.5",
@@ -176,8 +191,8 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				"the-azak-bog": {
 					level: "32",
 					note: [
-						"Great XP zone",
-						"Great farming zone - can reset at checkpoint to farm mobs multiple times",
+						"- Great XP zone",
+						"- Great farming zone - can reset at checkpoint to farm mobs multiple times",
 					],
 				},
 				"trial-of-chaos": {
@@ -200,15 +215,18 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				aggorat: {
 					level: "32",
-					note: "Sacrificial hearts drop from ... and are in exactly one enemy, not a drop chance. you must kill that enemy to drop the heart.",
+					note: [
+						"- Sacrificial hearts are in exactly one enemy each, not a drop chance",
+						"- You must kill that enemy to drop the heart",
+					],
 				},
 			},
 		},
 		"act-4--karui-archipelago": {
-			note: "Keep your lvl 33 weapon until a lvl 46 base. The Blind Beast in Isle of Kin drops a guaranteed Greater Rune.",
 			zones: {
 				"journey-s-end": {
 					level: "40",
+					note: "- Keep your lvl 33 weapon until a lvl 46 base",
 				},
 				"isle-of-kin": {
 					level: "41",
@@ -230,7 +248,7 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"shrike-island": {
 					level: "43",
-					note: "Contains the Matiki quest reward",
+					note: "- Contains the Matiki quest reward",
 				},
 				"eye-of-hinekora": {
 					level: "44",
@@ -240,10 +258,11 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				arastas: {
 					level: "46",
+					note: "- At lvl 46 -> town -> check vendors for a new weapon base",
 				},
 				"the-excavation": {
 					level: "46",
-					note: "Great XP zone",
+					note: "- Great XP zone",
 				},
 				ngakanu: {
 					level: "47",
@@ -256,7 +275,7 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 		interludes: {
 			zones: {
 				holten: {
-					note: "Can buy cheap Greater Runes from Soul of the Ferryman standing by the docks",
+					note: "- Can buy cheap Greater Runes from Soul of the Ferryman standing by the docks",
 				},
 			},
 		},
