@@ -925,33 +925,6 @@ export const DATA: Act[] = [
 				],
 			},
 			{
-				id: "the-azak-bog",
-				name: "The Azak Bog",
-				pickups: [
-					{
-						id: "permanent-plus-30-maximum-spirit-plus-uncut-spirit-gem-lvl-10",
-						tags: ["permanent", "spirit-gem"],
-						item: "Permanent +30 Maximum Spirit + Uncut Spirit Gem (Lvl 10)",
-						type: "Drop",
-						source: "Kill Ignagduk, The Bog Witch",
-					},
-					{
-						id: "charm-thawing-staunching-antidote-dousing-or-grounding",
-						tags: ["consumable", "quest"],
-						item: "Charm (Thawing, Staunching, Antidote, Dousing, or Grounding)",
-						type: "Hand-In",
-						source: "Return Ignagduk's Ghastly Spear to Servi",
-					},
-					{
-						id: "rune",
-						tags: ["league-currency", "equipment"],
-						item: "Rune",
-						type: "Drop",
-						source: "League event",
-					},
-				],
-			},
-			{
 				id: "chimeral-wetlands",
 				name: "Chimeral Wetlands",
 				pickups: [
@@ -1046,6 +1019,33 @@ export const DATA: Act[] = [
 						id: "uncut-spirit-gem-level-10",
 						tags: ["league-currency", "spirit-gem"],
 						item: "Uncut Spirit Gem (Lvl 10)",
+						type: "Drop",
+						source: "League event",
+					},
+				],
+			},
+			{
+				id: "the-azak-bog",
+				name: "The Azak Bog",
+				pickups: [
+					{
+						id: "permanent-plus-30-maximum-spirit-plus-uncut-spirit-gem-lvl-10",
+						tags: ["permanent", "spirit-gem"],
+						item: "Permanent +30 Maximum Spirit + Uncut Spirit Gem (Lvl 10)",
+						type: "Drop",
+						source: "Kill Ignagduk, The Bog Witch",
+					},
+					{
+						id: "charm-thawing-staunching-antidote-dousing-or-grounding",
+						tags: ["consumable", "quest"],
+						item: "Charm (Thawing, Staunching, Antidote, Dousing, or Grounding)",
+						type: "Hand-In",
+						source: "Return Ignagduk's Ghastly Spear to Servi",
+					},
+					{
+						id: "rune",
+						tags: ["league-currency", "equipment"],
+						item: "Rune",
 						type: "Drop",
 						source: "League event",
 					},

@@ -203,6 +203,9 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				"jiquani-s-sanctum": {
 					level: "32",
 				},
+				"the-matlan-waterways": {
+					level: "34",
+				},
 				"the-drowned-city": {
 					level: "36",
 				},
