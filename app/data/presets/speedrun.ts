@@ -148,7 +148,7 @@ export const SPEEDRUN = buildPreset({
 				},
 				"buried-shrines": {
 					skipPickups: [
-						"uncut-support-gem",
+						"uncut-support-gem-lvl-2",
 						"magic-ring-lesser-rune",
 						"lesser-jeweller-s-orb",
 					],

@@ -14,6 +14,7 @@ import {
 	usePlannerState,
 } from "~/composables/usePlannerState";
 import type { Act, Area } from "~/data/campaign";
+import { LIMITS } from "~/lib/plannerState";
 
 const props = defineProps<{ act: Act }>();
 
@@ -57,8 +58,8 @@ const orderedAreas = computed((): Area[] =>
 		.filter((a): a is Area => a !== undefined),
 );
 
-const ACT_NOTE_MAX = 600;
-const REGEX_MAX = 250;
+const ACT_NOTE_MAX = LIMITS.actNote;
+const REGEX_MAX = LIMITS.actRegex;
 
 const actNote = computed({
 	get() {
