@@ -14,6 +14,23 @@ function editTokenKey(id: string): string {
 	return `poe2-edit-${id}`;
 }
 
+export class StorageBlockedError extends Error {}
+
+/** Turns a $fetch failure into a message a player can act on. */
+export function describeApiError(err: unknown, fallback: string): string {
+	const e = err as { status?: number; data?: { message?: string } };
+	if (e?.status === undefined) {
+		// Only a failed request means "offline"; a bug in our own code should not.
+		return err instanceof Error && err.name === "FetchError"
+			? "Can't reach the server. Check your connection and try again."
+			: fallback;
+	}
+	if (e.status === 429 || e.status === 413 || e.status === 400) {
+		return e.data?.message ?? fallback;
+	}
+	return fallback;
+}
+
 function readGuides(): GuideEntry[] {
 	if (typeof window === "undefined") return [];
 	try {
@@ -88,6 +105,16 @@ export function useGuideStore() {
 		context: PlannerContext,
 		passphrase: string,
 	): Promise<{ id: string }> {
+		// The edit token lives only in localStorage. If it can't be stored, the
+		// guide would publish but never be editable, so fail before creating it.
+		try {
+			localStorage.setItem("poe2-storage-probe", "1");
+			localStorage.removeItem("poe2-storage-probe");
+		} catch {
+			throw new StorageBlockedError(
+				"Your browser is blocking local storage, so you couldn't edit this guide after saving. Allow site storage (or leave private mode) and try again.",
+			);
+		}
 		const name = context.guideName.value.trim() || "Untitled guide";
 		const res = await $fetch<{ id: string; editToken: string }>("/api/guides", {
 			method: "POST",

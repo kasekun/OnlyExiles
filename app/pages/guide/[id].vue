@@ -30,7 +30,13 @@ const {
 );
 
 if (error.value || !guideData.value) {
-	throw createError({ statusCode: 404, message: "Guide not found" });
+	// Keep the real status so a 500 or dropped connection shows "Something went
+	// wrong" with a retry, instead of telling the owner their guide is gone.
+	const statusCode = error.value?.statusCode ?? (error.value ? 500 : 404);
+	throw createError({
+		statusCode,
+		message: statusCode === 404 ? "Guide not found" : "Could not load guide",
+	});
 }
 
 const guide = computed(() => guideData.value as GuideResponse);

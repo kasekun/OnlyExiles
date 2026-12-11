@@ -13,6 +13,7 @@ import {
 import {
 	areaKey,
 	buildDefaultPlannerState,
+	LIMITS,
 	normalizePlannerState,
 	type PlannerState,
 	pickKey,
@@ -114,6 +115,19 @@ describe("normalizePlannerState", () => {
 		});
 		expect(result.skippedPickups["new-key|0"]).toBe(true);
 		expect(result.skippedPickups["old-key|0"]).toBeUndefined();
+	});
+
+	it("clamps oversized text to the same limits the UI enforces", () => {
+		const result = normalizePlannerState({
+			notes: { z: ["x".repeat(5000)] },
+			actNotes: { a: "y".repeat(5000) },
+			actRegex: { a: "r".repeat(5000) },
+			levels: { z: "123456789" },
+		});
+		expect(result.notes.z?.join("\n").length).toBe(LIMITS.zoneNote);
+		expect(result.actNotes.a?.join("\n").length).toBe(LIMITS.actNote);
+		expect(result.actRegex.a?.length).toBe(LIMITS.actRegex);
+		expect(result.levels.z).toBe("123456");
 	});
 
 	it("normalizes skippedZones from blank input", () => {

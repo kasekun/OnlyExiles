@@ -8,7 +8,10 @@ set -euo pipefail
 
 FILES=$(find app -name "*.vue")
 
-sed -i '' \
+# BSD (macOS) sed needs `-i ''`; GNU sed treats the '' as a filename.
+if sed --version >/dev/null 2>&1; then SED_INPLACE=(-i); else SED_INPLACE=(-i ''); fi
+
+sed "${SED_INPLACE[@]}" \
   \
   `# ── v3 → v4 utility renames ────────────────────────────────────────────` \
   -e 's/flex-shrink-0/shrink-0/g' \

@@ -10,6 +10,14 @@ export interface PlannerState {
 	actRegex: Record<string, string>;
 }
 
+/** Single source of truth for text limits: UI maxlength and server-side normalization. */
+export const LIMITS = {
+	zoneNote: 600,
+	actNote: 600,
+	actRegex: 250,
+	level: 6,
+} as const;
+
 export function areaKey(actId: string, areaId: string): string {
 	return `${actId}|${areaId}`;
 }
@@ -60,10 +68,10 @@ function filterBooleanRecord(v: unknown): Record<string, boolean> {
 	);
 }
 
-function filterStringRecord(v: unknown): Record<string, string> {
+function filterStringRecord(v: unknown, max: number): Record<string, string> {
 	if (!isStringRecord(v)) return {};
 	return Object.fromEntries(
-		Object.entries(v).map(([k, val]) => [k, val.trim()]),
+		Object.entries(v).map(([k, val]) => [k, val.trim().slice(0, max)]),
 	);
 }
 
@@ -77,24 +85,31 @@ function filterStringArrayRecord(v: unknown): Record<string, string[]> {
  * Accepts both legacy `string` (split on `\n`) and new `string[]` format.
  * Each line is trimmed.
  */
-function normalizeNoteValue(v: unknown): string[] | null {
+function normalizeNoteValue(v: unknown, max: number): string[] | null {
+	let lines: string[];
 	if (typeof v === "string") {
-		return v.split("\n").map((s) => s.trim());
+		lines = v.split("\n");
+	} else if (Array.isArray(v) && v.every((s) => typeof s === "string")) {
+		lines = v;
+	} else {
+		return null;
 	}
-	if (Array.isArray(v) && v.every((s) => typeof s === "string")) {
-		return v.map((s) => s.trim());
-	}
-	return null;
+	// Clamp the joined text, matching the textarea maxlength.
+	return lines
+		.map((s) => s.trim())
+		.join("\n")
+		.slice(0, max)
+		.split("\n");
 }
 
 /**
  * Normalizes a notes record, accepting both legacy string values and string arrays.
  */
-function filterNotesRecord(v: unknown): Record<string, string[]> {
+function filterNotesRecord(v: unknown, max: number): Record<string, string[]> {
 	if (!v || typeof v !== "object" || Array.isArray(v)) return {};
 	const result: Record<string, string[]> = {};
 	for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
-		const normalized = normalizeNoteValue(val);
+		const normalized = normalizeNoteValue(val, max);
 		if (normalized !== null) result[k] = normalized;
 	}
 	return result;
@@ -120,9 +135,9 @@ export function normalizePlannerState(input: unknown): PlannerState {
 		// Accept legacy `skipped` field during migration
 		skippedPickups: filterBooleanRecord(raw.skippedPickups ?? raw.skipped),
 		skippedZones: filterBooleanRecord(raw.skippedZones),
-		notes: filterNotesRecord(raw.notes),
-		levels: filterStringRecord(raw.levels),
-		actNotes: filterNotesRecord(raw.actNotes),
-		actRegex: filterStringRecord(raw.actRegex),
+		notes: filterNotesRecord(raw.notes, LIMITS.zoneNote),
+		levels: filterStringRecord(raw.levels, LIMITS.level),
+		actNotes: filterNotesRecord(raw.actNotes, LIMITS.actNote),
+		actRegex: filterStringRecord(raw.actRegex, LIMITS.actRegex),
 	};
 }

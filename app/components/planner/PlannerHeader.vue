@@ -25,7 +25,11 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import PresetMenuContent from "~/components/planner/PresetMenuContent.vue";
-import { useGuideStore } from "~/composables/useGuideStore";
+import {
+	describeApiError,
+	StorageBlockedError,
+	useGuideStore,
+} from "~/composables/useGuideStore";
 import { useMarkdownExport } from "~/composables/useMarkdownExport";
 import {
 	areaKey,
@@ -134,6 +138,7 @@ function closePanel() {
 		passphraseValue.value = "";
 		confirmValue.value = "";
 		passphraseError.value = "";
+		saveError.value = "";
 		saving.value = "idle";
 	});
 }
@@ -145,6 +150,7 @@ const saving = ref<"idle" | "saving" | "error">("idle");
 const saveError = ref("");
 
 async function publishGuide() {
+	if (saving.value === "saving") return; // Enter key bypasses the disabled button
 	if (passphraseValue.value.length < 8) {
 		saveError.value = "Passphrase must be at least 8 characters.";
 		return;
@@ -162,8 +168,10 @@ async function publishGuide() {
 		await router.push(`/guide/${id}`);
 	} catch (err: unknown) {
 		saving.value = "error";
-		const msg = (err as { data?: { message?: string } })?.data?.message;
-		saveError.value = msg ?? "Something went wrong. Try again.";
+		saveError.value =
+			err instanceof StorageBlockedError
+				? err.message
+				: describeApiError(err, "Something went wrong. Try again.");
 	}
 }
 
@@ -171,7 +179,7 @@ const updating = ref(false);
 const updateState = ref<"idle" | "success">("idle");
 
 async function updateGuide() {
-	if (!props.guideId) return;
+	if (!props.guideId || updating.value) return;
 	updating.value = true;
 	try {
 		await guideStore.updateGuide(props.guideId, context);
@@ -197,7 +205,7 @@ async function updateGuide() {
 				sessionExpired.value = true;
 			});
 		} else {
-			toast("Update failed - try again.");
+			toast(describeApiError(err, "Update failed - try again."));
 		}
 	} finally {
 		updating.value = false;
@@ -251,7 +259,7 @@ const claiming = ref(false);
 const discardingLocalEdits = ref(false);
 
 async function claimEditRights() {
-	if (!props.guideId) return;
+	if (!props.guideId || claiming.value) return;
 	claiming.value = true;
 	passphraseError.value = "";
 	try {
@@ -271,8 +279,13 @@ async function claimEditRights() {
 				"Too many failed attempts - try again in 10 minutes";
 		} else if (status === 401) {
 			passphraseError.value = "Incorrect passphrase";
+		} else if (status === 404) {
+			passphraseError.value = "This guide no longer exists.";
 		} else {
-			passphraseError.value = "Something went wrong. Try again.";
+			passphraseError.value = describeApiError(
+				err,
+				"Something went wrong. Try again.",
+			);
 		}
 	} finally {
 		claiming.value = false;
@@ -768,10 +781,11 @@ function doReset() {
                 v-model="passphraseValue"
                 placeholder="At least 8 characters"
                 autocomplete="new-password"
+                maxlength="100"
                 @keydown.enter.prevent="publishGuide"
               />
               <button
-                class="absolute right-2 top-1/2 -translate-y-1/2 text-p-muted hover:text-p-text2 transition-colors duration-120"
+                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-[3px] text-p-muted hover:text-p-text2 transition-colors duration-120 focus-visible:outline-1 focus-visible:outline-p-amber-dim focus-visible:outline-offset-2"
                 :aria-label="showPassphrase ? 'Hide passphrase' : 'Show passphrase'"
                 @click="showPassphrase = !showPassphrase"
                 type="button"
@@ -791,13 +805,14 @@ function doReset() {
               v-model="confirmValue"
               placeholder="Repeat passphrase"
               autocomplete="new-password"
+              maxlength="100"
               @keydown.enter.prevent="publishGuide"
             />
           </div>
 
           <p class="text-p-xs text-p-muted leading-[1.45]">Forget this and you lose the ability to edit. There is no recovery.</p>
 
-          <p v-if="saveError" class="text-p-xs text-p-error">{{ saveError }}</p>
+          <p v-if="saveError" role="alert" class="text-p-xs text-p-error">{{ saveError }}</p>
 
           <div class="flex items-center justify-end gap-2 mt-1">
             <button class="planner-btn-ghost" @click="closePanel">Cancel</button>
@@ -887,12 +902,13 @@ function doReset() {
               class="planner-input"
               :type="showPassphrase ? 'text' : 'password'"
               v-model="passphraseValue"
-              placeholder="At least 8 characters"
+              placeholder="Your passphrase"
               autocomplete="current-password"
-              @keydown.enter="claimEditRights"
+              maxlength="100"
+              @keydown.enter.prevent="claimEditRights"
             />
           </div>
-          <p v-if="passphraseError" class="text-p-xs text-p-error">{{ passphraseError }}</p>
+          <p v-if="passphraseError" role="alert" class="text-p-xs text-p-error">{{ passphraseError }}</p>
           <div class="flex flex-wrap items-center gap-2">
             <button
               v-if="sessionExpired"
@@ -980,7 +996,7 @@ function doReset() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  shrink: 0;
   width: 10px;
   height: 10px;
 }

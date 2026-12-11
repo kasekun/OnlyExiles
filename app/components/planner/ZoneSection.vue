@@ -3,6 +3,7 @@ import { GripVertical, Pencil, RedoDot, X } from "lucide-vue-next";
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { areaKey, usePlannerState } from "~/composables/usePlannerState";
 import type { Area } from "~/data/campaign";
+import { LIMITS } from "~/lib/plannerState";
 
 const props = defineProps<{
 	actId: string;
@@ -55,7 +56,7 @@ function onLevelKeydown(e: KeyboardEvent) {
 	if (e.key === "Escape") levelEditing.value = false;
 }
 
-const NOTES_MAX = 600;
+const NOTES_MAX = LIMITS.zoneNote;
 
 const notesRef = ref<HTMLTextAreaElement | null>(null);
 
@@ -168,7 +169,7 @@ watch(
               type="text"
               :value="displayLevel"
               :aria-label="`Recommended level for ${area.name}`"
-              maxlength="6"
+              :maxlength="LIMITS.level"
               @blur="commitLevel"
               @keydown="onLevelKeydown"
               size="4"

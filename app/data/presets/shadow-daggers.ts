@@ -19,9 +19,14 @@ function extend(
 	base: Record<string, string[]>,
 	extra: Record<string, string[]>,
 ): Record<string, string[]> {
-	const out = { ...base };
+	const out = {
+		...base,
+	};
 	for (const [key, lines] of Object.entries(extra)) {
-		out[key] = [...(base[key] ?? []), ...lines];
+		out[key] = [
+			...(base[key] ?? []),
+			...lines,
+		];
 	}
 	return out;
 }
@@ -31,7 +36,9 @@ const zoneNotes = extend(campaignDefaultNotes, {
 		"Take the first dagger but DON'T equip it. Respawn at checkpoint for a second dagger and dual wield. Equip the Basket Trap from the next chest in weapon set 2.",
 		"Kill the Miller with Shrapnel Trap + dagger auto attacks. Renly gives Viper Strike.",
 	],
-	[`${ACT_1}|clearfell`]: ["Lvl 1 gem: Ethereal Knives."],
+	[`${ACT_1}|clearfell`]: [
+		"Lvl 1 gem: Ethereal Knives.",
+	],
 	[`${ACT_1}|the-mud-burrow`]: [
 		"The Devourer lvl 2 gem: upgrade Viper Strike.",
 		"Support gem: Escalating Poison on Viper Strike.",
@@ -40,11 +47,15 @@ const zoneNotes = extend(campaignDefaultNotes, {
 		"The Brambleghast lvl 2 gem: upgrade Ethereal Knives.",
 		"Areagne support gem: Brutality I on Ethereal Knives.",
 	],
-	[`${ACT_1}|the-red-vale`]: ["The Rust King lvl 3 gem: Blade of Night."],
+	[`${ACT_1}|the-red-vale`]: [
+		"The Rust King lvl 3 gem: Blade of Night.",
+	],
 	[`${ACT_1}|the-grim-tangle`]: [
 		"League mechanic lvl 3 gem: Pestilent Volley.",
 	],
-	[`${ACT_1}|cemetery-of-the-eternals`]: ["Count Lachlann lvl 3 gem: Pounce."],
+	[`${ACT_1}|cemetery-of-the-eternals`]: [
+		"Count Lachlann lvl 3 gem: Pounce.",
+	],
 	[`${ACT_1}|tomb-of-the-consort`]: [
 		"Haunted Treasure support gem: Lightning Attunement on Blade of Night.",
 	],
@@ -97,6 +108,11 @@ export const SHADOW_DAGGERS = buildPreset({
 			ACT_2,
 			"act-3--the-jungles-machinarium",
 			"act-4--karui-archipelago",
-		].map((id) => [id, { regex: DAGGER_REGEX }]),
+		].map((id) => [
+			id,
+			{
+				regex: DAGGER_REGEX,
+			},
+		]),
 	),
 });
