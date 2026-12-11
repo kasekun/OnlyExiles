@@ -297,11 +297,6 @@ export const ESSENTIALS = buildPreset({
 						"chaos-orb",
 					],
 				},
-				"halls-of-the-dead": {
-					skipPickups: [
-						"random-items",
-					],
-				},
 				arastas: {
 					skipPickups: [
 						"uncut-skill-gem-level-12",

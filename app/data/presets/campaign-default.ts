@@ -8,6 +8,10 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 	actNotes: {},
 	acts: {
 		"act-1--island-of-ogham": {
+			note: [
+				"Save all Regals/Exalts/Alchs/runes until Act 2.",
+				"Check vendors after the Rust King, and again at lvl 10, for a magic weapon base with flat added damage or %IPD (lightning is ideal).",
+			],
 			zones: {
 				"the-riverbank": {
 					level: "1",
@@ -27,7 +31,10 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"the-red-vale": {
 					level: "2",
-					note: "Great XP zone",
+					note: [
+						"Great XP zone",
+						"Open every Refined Arms: together they guarantee a weapon of each martial type. Transmute/Augment the new base.",
+					],
 				},
 				"the-grim-tangle": {
 					level: "4",
@@ -41,11 +48,17 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"tomb-of-the-consort": {
 					level: "6",
-					note: "Great XP",
+					note: [
+						"Great XP",
+						"Weapon base trick: enter the Mausoleum first, then clear the Tomb. See Mausoleum.",
+					],
 				},
 				"mausoleum-of-the-praetor": {
 					level: "7",
-					note: "Skip mobs if at lvl 7",
+					note: [
+						"Skip mobs if at lvl 7",
+						"Entering one side zone makes new instances of the other lvl 9. After Ainia (Tomb), ctrl+click a fresh Mausoleum so Draven can drop a lvl 11 weapon base (lvl 10 for daggers).",
+					],
 				},
 				"the-hunting-grounds": {
 					level: "7",
@@ -59,6 +72,7 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 				},
 				"ogham-village": {
 					level: "10",
+					note: "Trade the Blank Rune to Renly for a Lesser Storm Rune. You'll socket it in your lvl 16 weapon.",
 				},
 				"the-manor-ramparts": {
 					level: "11",
@@ -74,6 +88,11 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 			},
 		},
 		"act-2--the-vastiri-desert-keth": {
+			note: [
+				"On arrival (and after each level-up) check vendors for a lvl 16 weapon base with high flat damage or %IPD.",
+				"At lvl 16 go all in: magic base with a top/second-best damage prefix, then Essence (Abrasion/Flames/Ice/Electricity) or Regal for a 2nd damage prefix, Exalt until 3 prefixes, socket Lesser Storm Rune + damage runes, Blacksmith's Whetstones.",
+				"Bad prefix with currency to spare? Restart on a fresh base. This weapon carries you to lvl 33.",
+			],
 			zones: {
 				"vastiri-outskirts": {
 					level: "13",
@@ -137,6 +156,10 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 			},
 		},
 		"act-3--the-jungles-machinarium": {
+			note: [
+				"Check vendors for your lvl 33 weapon base and repeat the Act 2 process.",
+				"Use regular essences, not Lesser",
+			],
 			zones: {
 				"sandswept-marsh": {
 					level: "28.5",
@@ -182,6 +205,7 @@ export const CAMPAIGN_DEFAULT = buildPreset({
 			},
 		},
 		"act-4--karui-archipelago": {
+			note: "Keep your lvl 33 weapon until a lvl 46 base. The Blind Beast in Isle of Kin drops a guaranteed Greater Rune.",
 			zones: {
 				"journey-s-end": {
 					level: "40",

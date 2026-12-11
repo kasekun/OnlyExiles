@@ -39,11 +39,13 @@ export interface Filter {
 export { CAMPAIGN_DEFAULT } from "./campaign-default";
 export { ESSENTIALS } from "./essentials";
 export { EVERYTHING } from "./everything";
+export { SHADOW_DAGGERS } from "./shadow-daggers";
 export { SPEEDRUN } from "./speedrun";
 
 import { CAMPAIGN_DEFAULT } from "./campaign-default";
 import { ESSENTIALS } from "./essentials";
 import { EVERYTHING } from "./everything";
+import { SHADOW_DAGGERS } from "./shadow-daggers";
 import { SPEEDRUN } from "./speedrun";
 
 /** User-facing presets shown in the Presets dropdown. */
@@ -52,6 +54,7 @@ export const PRESETS: Preset[] = [
 	EVERYTHING,
 	ESSENTIALS,
 	SPEEDRUN,
+	SHADOW_DAGGERS,
 ];
 
 /** Additive filters shown in the Filters section of the preset menu. */
