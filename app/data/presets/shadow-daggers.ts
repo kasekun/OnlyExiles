@@ -153,7 +153,7 @@ const zoneNotes = extend(campaignDefaultNotes, {
 		"- League mechanic lvl 3 gem: Pestilent Volley",
 	],
 	[`${ACT_1}|cemetery-of-the-eternals`]: [
-		"- Count Lachlann lvl 3 gem: Pounce",
+		"- Count Lachlann lvl 3 gem: upgrade Viper Strike",
 	],
 	[`${ACT_1}|tomb-of-the-consort`]: [
 		"- Haunted Treasure support gem: Lightning Attunement on Blade of Night",
@@ -165,11 +165,10 @@ const zoneNotes = extend(campaignDefaultNotes, {
 		"- Dryadic Ritual support gem: Concentrated Area on Viper Strike",
 	],
 	[`${ACT_1}|freythorn`]: [
-		"- Spirit gem: Herald of Thunder",
-		"- This makes Blade of Night one-shot",
+		"- Spirit gem: Jagged Edge",
 	],
 	[`${ACT_1}|ogham-farmlands`]: [
-		"- Gem upgrade priority: Viper Strike > Blade of Night > Ethereal Knives > Pestilent Volley",
+		"- Gem upgrade priority: Viper Strike > Blade of Night > Ethereal Knives > Pestilent Volley > Shroud",
 	],
 	[`${ACT_1}|ogham-village`]: [
 		"- The Executioner support gem: Retreat I on Ethereal Knives",
@@ -189,6 +188,8 @@ const zoneNotes = extend(campaignDefaultNotes, {
 		"- Take Assassin",
 		"- Prospero's Blade first",
 		"- Then Reaper's Touch + Soul Collector at the lvl 60 Barya",
+		"- Prospero's Coin prefixes: max Energy Shield %, extra Impale extraction, faster damaging ailments, max darkness, movement speed",
+		"- Prospero's Coin suffixes: Physical Damage with Hits is Lucky, +1 Poison at the same time",
 	],
 });
 
